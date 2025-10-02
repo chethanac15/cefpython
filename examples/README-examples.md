@@ -41,6 +41,10 @@ workarounds.
   to create a screenshot of a web page. The code from this example is
   discussed in great details in Tutorial in the [Off-screen rendering](../docs/Tutorial.md#off-screen-rendering)
   section.
+ - [resourcehandler_proxy.py](resourcehandler_proxy.py) - Cross-platform example
+   demonstrating how to implement a custom [ResourceHandler](../api/ResourceHandler.md)
+   together with [WebRequest](../api/WebRequest.md)/[WebRequestClient](../api/WebRequestClient.md)
+   to emulate `OnResourceResponse` behavior. Addresses [Issue #109](../../../issues/109).
 
 
 ### Snippets
@@ -104,8 +108,11 @@ yet ported to latest CEF. Some of them are externally maintained.
 - Example of implementing [ResourceHandler](../api/ResourceHandler.md)
   with the use of [WebRequest](../api/WebRequest.md) object and
   [WebRequestClient](../api/WebRequestClient.md) interface to allow
-  for reading/modifying web requests: see the [wxpython-response.py](https://github.com/cztomczak/cefpython/blob/cefpython31/cefpython/cef3/linux/binaries_64bit/wxpython-response.py)
-  example in the cefpython31 branch.
+  for reading/modifying web requests: see the new
+  [resourcehandler_proxy.py](resourcehandler_proxy.py) example added for
+  latest CEF and cross-platform support. The legacy
+  [wxpython-response.py](https://github.com/cztomczak/cefpython/blob/cefpython31/cefpython/cef3/linux/binaries_64bit/wxpython-response.py)
+  from the `cefpython31` branch is kept for historical reference.
 - Example of using Python network library (urllib3/openssl) instead of Chromium's
   network library - see [gist by Massimiliano Dal Cero](https://gist.github.com/cztomczak/83b77cbdda03ccef81e22e8bd36a51f6)
 - Example of passing exceptions from Python to Javascript and using await syntax to receive values from python return values - see [Managed python calls example by Elliot Woods](https://github.com/elliotwoods/cefpython-tests/tree/0180b22eac10a1bde08820ca192fdc30eb93f00d/6.%20Managed%20python%20calls)
